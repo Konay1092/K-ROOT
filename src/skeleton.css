@@ -1,0 +1,46 @@
+.study .skeleton{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  pointer-events:none;
+}
+.study .sk-line,.study .skeleton .number{
+  display:block;height:14px;border-radius:10px;
+  background:linear-gradient(110deg,#e5defb,#f5e7f5);
+}
+.study .skeleton .number{height:auto;aspect-ratio:1;width:100%}
+.study .skeleton .entry strong{height:18px}
+.study .skeleton .entry i{width:10px}
+.study .skeleton .entry small{height:12px}
+.study .skeleton .entry .sk-line{margin-block:4px}
+.study .skeleton .portrait{background:linear-gradient(140deg,#dfd5fa,#ffe3ee 62%,#ffecdc)}
+.study .skeleton :is(.word-copy,.vista)> .sk-line:nth-child(2){
+  height:clamp(32px,5cqw,60px);margin-top:18px;background:#d6c9f7;
+}
+.study .skeleton .definition .sk-line+.sk-line{margin-top:12px;height:21px}
+.study .skeleton .sk-button{width:min(100%,230px);height:50px;border-radius:30px;background:#d6c9f7}
+.study .skeleton.read p .sk-line{margin-block:18px}
+.study .sk-heading{height:25px;width:155px}
+.study .layout .wheel.sk-wheel{
+  display:grid;place-items:center;
+  background:repeating-conic-gradient(from -22.5deg,#eadffc 0 44deg,#fff7fc 44deg 45deg,#ffdfeb 45deg 89deg,#fff7fc 89deg 90deg);
+  box-shadow:0 0 0 7px #fff8fc,0 0 0 11px #d7c8fc,0 14px 26px #59348029;
+  filter:none;
+}
+.study .sk-wheel:before{display:none}
+.sk-wheel span{width:26%;aspect-ratio:1;border-radius:50%;background:#cbb9f7;border:4px solid white}
+.study .sk-card{
+  display:grid;justify-items:center;gap:22px;background:white;border-radius:26px;
+  width:100%;min-height:clamp(320px,calc(33cqw + 140px),400px);padding-bottom:30px;
+  grid-template-rows:1fr 32px 16px;
+}
+.study .sk-card .sk-line{height:100%}
+.study .sk-card .sk-line:first-child{border-radius:0;background:linear-gradient(135deg,#e4dafa,#ffe6ed)}
+@media(prefers-reduced-motion:no-preference){
+  .study .skeleton::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(105deg,transparent 25%,#ffffffa8 50%,transparent 75%);
+    animation:study-shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes study-shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+}

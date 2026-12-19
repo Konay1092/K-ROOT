@@ -1,0 +1,228 @@
+.study :is(.library,.passage,.word-page){--size:19px;padding-bottom:32px}
+.study article{max-width:940px}
+.study article>.row>.link{display:inline-flex;align-items:center;min-height:44px}
+.study .vista{
+  padding:clamp(24px,4cqw,46px);
+  background:#eeeaff url(/seoul-evening.svg) right center / 70% 100% no-repeat;
+  border-radius:26px;
+}
+.study .vista h1{max-width:55%;line-height:1.25}
+.study .vista .eyebrow{max-width:52%}
+.study .library .search{
+  width:min(520px,55%);
+  margin:22px 0 0;
+  box-shadow:0 6px 18px #43308812;
+  border-color:#fff;
+}
+.study .search svg{flex:none;color:var(--tone)}
+.study :is(.library,.passage) .section-head{margin:28px 0 16px;gap:14px}
+.study .count{display:inline-block;vertical-align:middle;color:var(--tone);background:var(--wash);padding:4px 10px;border-radius:25px;font:600 14px system-ui;letter-spacing:0}
+.study .switch{display:grid;grid-template-columns:1fr 1fr;position:relative;isolation:isolate;gap:0}
+.study .switch:before{
+  content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);
+  background:white;box-shadow:0 2px 6px #38247a18;border-radius:24px;z-index:-1;
+}
+.study .switch:has(button:last-child[aria-pressed=true]):before{transform:translateX(100%)}
+.study .switch button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:14px;min-height:40px}
+.study .switch [aria-pressed=true]{background:none;box-shadow:none}
+.switch svg{width:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.study .daily-list.single{grid-template-columns:1fr}
+.study .single .entry{border-right:0}
+.study .single .entry:not(:last-child){border-bottom:1px solid var(--line)}
+.study .pager{justify-content:center;gap:18px}
+.study :is(.pager,.deck) button.link,.study .pager button,.text-size button{
+  background:white;border:1px solid var(--line);border-radius:22px;padding:0 16px;min-height:44px;
+}
+.study .word-sheet,.study .passage .read{
+  background:white;border-radius:26px;overflow:hidden;margin-top:20px;
+  border:1px solid var(--line);box-shadow:0 12px 32px #4835800d;
+}
+.word-sheet{display:grid;grid-template-columns:46% minmax(0,1fr)}
+.portrait{position:relative;background:var(--wash)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.word-copy{padding:clamp(24px,5cqw,56px);background:linear-gradient(135deg,#f3ecff,transparent 55%),linear-gradient(335deg,#fff1e8,transparent 44%)}
+.word-copy h1{font-size:clamp(38px,5cqw,60px);line-height:1.35}
+.study .word-copy .definition{grid-template-columns:1fr;gap:18px;margin:24px 0 30px}
+.definition>div{border-top:1px solid var(--line);padding-top:16px;font-weight:550}
+.definition [lang=my]{line-height:1.85}
+.study .word-copy .cta{padding:14px 20px;background:linear-gradient(115deg,#7244df,#492ab1)}
+.study .passage .read{padding:0}
+.passage .read .vista{border-radius:0}
+.study .passage .read p{
+  font-size:calc(clamp(19px,2.2cqw,24px) + var(--adjust));
+  padding:clamp(22px,4cqw,46px);margin:0;line-height:1.95;
+}
+.text-size{display:flex;gap:6px}
+.study .text-size button{padding:0;width:44px;color:var(--tone);font-weight:650}
+.study .game .play{scroll-margin-top:12px;min-height:clamp(420px,44cqw,540px);padding-block:56px}
+.study .game .wheel{width:min(34cqw,398px);filter:none}
+.study .game .intro{max-width:43%}
+.study .game .intro[data-result]{background:#fffcffed;padding:24px;border-radius:22px}
+.study .game .intro[data-result] h1{font-size:clamp(26px,3.5cqw,44px)}
+.study .deck{max-width:470px;margin:30px auto}
+.study .face{display:block;width:100%;margin-bottom:24px;text-align:center}
+.study .face:hover{color:var(--ink);text-decoration:none}
+.turn{display:grid;transform-style:preserve-3d}
+.reverse .turn{transform:rotateY(180deg)}
+.side{
+  grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backface-visibility:hidden;border-radius:26px;overflow:hidden;
+  background:white;box-shadow:0 6px #e5dcfc,0 16px 28px #37246c16;
+  border:1px solid var(--line);min-width:0;padding:0 0 24px;gap:16px;
+}
+.side img{width:100%;height:clamp(184px,33cqw,260px);object-fit:cover;background:var(--wash);flex:auto}
+.side strong{padding:0 18px;max-width:100%;font-size:clamp(28px,5cqw,40px);line-height:1.4}
+.flip-action{
+  pointer-events:auto;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:44px;max-width:95%;padding:10px 18px;
+  font-size:14px;font-weight:650;color:white;border-radius:24px;
+  background:linear-gradient(115deg,#7244df,#492ab1);
+  box-shadow:0 4px 10px #40248729;
+}
+.flip-action::before{content:'↻';font-size:19px;line-height:1}
+.face:focus-visible .flip-action{outline:3px solid var(--tone);outline-offset:3px}
+.answer{transform:rotateY(180deg);padding:30px 0;background:linear-gradient(145deg,#ffe6ce,#f5ecff 52%,#e0d7ff)}
+.answer .eyebrow{margin:0}
+.answer strong[lang=my]{font-size:clamp(23px,3.5cqw,30px);line-height:2}
+@container(max-width:740px){
+  .study .vista{background-size:85% 100%}
+  .study .library .search{width:100%}
+  .study .word-sheet{grid-template-columns:100%}
+  .portrait{height:clamp(190px,52cqw,300px)}
+  .study .game .play{flex-direction:column;text-align:center;gap:48px;padding:26px 16px 44px}
+  .study .game .play .intro{max-width:100%}
+  .study .game .play .wheel{width:min(65cqw,300px)}
+  .study .game .play .buttons{justify-content:center}
+  .study .game .play .sky{top:auto;bottom:0;width:176%;height:58%;right:0;left:auto;opacity:1;mask-image:linear-gradient(transparent,#000 30%)}
+}
+@container(max-width:560px){
+  .study .vista{padding:24px 16px;background-size:78% 100%}
+  .study .vista h1,.study .vista .eyebrow{max-width:100%}
+  .study .vista .eyebrow{font-size:10px;letter-spacing:1px}
+  .study .library .search{padding:0 9px;gap:6px}
+  .study .library .search input::placeholder{font-size:12px}
+  .study .switch{width:100%}
+  .study .switch button{padding:6px;min-height:44px;font-size:13px}
+  .study .pager{gap:6px}
+  .study .pager button,.study .deck .row button.link{padding:0 10px;font-size:13px}
+  .study .passage .vista{background-image:linear-gradient(90deg,#eeeaff 12%,#eeeaffb0),url(/seoul-evening.svg);background-size:100% 100%}
+  .study .passage .read{margin-top:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .study .switch:before{transition:transform .22s ease-out}
+  .turn{transition:transform .38s cubic-bezier(.2,.75,.25,1)}
+  .study :is(.library,.word-page,.passage,.game),.study .game .intro[data-result],.study .word-sheet,.study .deck{animation:arrive .27s ease-out}
+  .study .entry i,.study .deck .link,.study .word-copy button{transition:transform .18s ease-out}
+  @media(hover:hover){
+    .study .entry:hover i{transform:translateX(3px)}
+    .study .deck .link:hover,.study .word-copy button:hover{transform:translateY(-3px);text-decoration:none}
+  }
+  @keyframes arrive{from{transform:translateY(8px);opacity:.35}}
+}
+
+.study .daily-list .entry:nth-last-child(2):nth-child(even){border-bottom:1px solid var(--line)}
+.study .game .play .cta{min-width:174px}
+@media(prefers-reduced-motion:no-preference){
+  .flip-action{transition:transform .16s ease-out}
+  .study .deck .face:active .flip-action{transform:scale(.96)}
+}
+
+/* Keep one neighboring card ready in each direction, even at the ends. */
+.study .deck .face {
+  touch-action:pan-y pinch-zoom;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+  overflow:clip;
+  overflow-clip-margin:15px;
+  border-radius:26px;
+  -webkit-tap-highlight-color:transparent;
+}
+.card-track {display:grid;grid-template-columns:100%;pointer-events:none}
+.card-slot {grid-area:1/1;display:grid;perspective:1200px}
+.card-slot[aria-hidden=true]:first-child {transform:translateX(calc(-100% - 32px))}
+.card-slot[aria-hidden=true]:last-child {transform:translateX(calc(100% + 32px))}
+.study .gesture {font-size:13px;text-align:center;margin:14px 0 0;color:var(--low)}
+.study .deck .caption {font-variant-numeric:tabular-nums;font-weight:650}
+@media (hover:hover) and (pointer:fine) {
+  .study .gesture {display:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .study .layout:not(.game),.study .passage .read,.study .daily-list,.study .section-head {
+    animation:arrive .26s ease-out;
+  }
+  .study .daily-list .number {animation:stamp .27s ease-out backwards}
+  .study .entry:nth-child(n+3) .number {animation-delay:.045s}
+  .study .entry:nth-child(n+5) .number {animation-delay:.09s}
+  .study .entry:nth-child(n+7) .number {animation-delay:.135s}
+  .study nav a:not(.brand){position:relative;transition:color .18s}
+  .study nav a[aria-current]{box-shadow:none}
+  .study nav a:not(.brand)::after {
+    content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--tone);
+    transform:scaleX(0);transition:transform .2s ease-out;
+  }
+  .study nav a[aria-current]::after {transform:scaleX(1)}
+  .study .layout .intro em::after {transform-origin:left;animation:draw .42s .13s ease-out backwards}
+  .study .layout .wheel {animation:stamp .37s ease-out}
+  .study .hero[data-spinning] .wheel::before {transform-origin:50% 5%;animation:tick .16s ease-out 10}
+  .study .hero .intro[data-result] .buttons {animation:arrive .23s ease-out}
+  .study .hero .intro[data-result] .eyebrow::before {content:"✦ ";display:inline-block;animation:stamp .38s ease-out}
+  .study .brand img,.study .text-size button,.study .pager button,.study .switch button,.study .wheel button {
+    transition:transform .18s ease-out;
+  }
+  .study .entry {transition:background-color .16s}
+  .study .search svg {transition:transform .2s}
+  .study .search:focus-within svg {transform:scale(1.12)}
+  .study :is(.text-size,.pager,.deck,.switch) button:not(.face):active {transform:scale(.95)}
+  @media(hover:hover){
+    .study nav a:not(.brand):hover::after {transform:scaleX(1)}
+    .study .brand:hover img {transform:rotate(6deg) scale(1.07)}
+    .study .portrait img {transition:transform .45s ease-out}
+    .study .portrait {overflow:hidden}
+    .study .portrait:hover img {transform:scale(1.04)}
+  }
+  @keyframes draw {from{transform:rotate(-4deg) scaleX(0)}}
+  @keyframes tick {35%{transform:rotate(-12deg)}}
+  @keyframes stamp {from{opacity:0;transform:scale(.94)}}
+}
+.study .pending-card {min-height:clamp(320px,calc(33cqw + 140px),400px);color:var(--low)}
+
+.study .library .search{padding-right:6px;position:relative;z-index:2}
+.study .library .search input[type=search]{flex:1 1 0%;width:0}
+.language-filter{position:relative;flex:none}
+.study .language-trigger{
+  display:flex;align-items:center;gap:6px;border-radius:12px;
+  font-size:14px;font-weight:650;color:var(--tone);background:var(--wash);
+  min-height:44px;padding:0 13px;
+}
+.study .language-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+#language-options{
+  position:absolute;right:0;top:calc(100% + 12px);width:min(232px,72vw);
+  background:white;color:var(--ink);border:1px solid var(--line);
+  padding:8px;border-radius:18px;box-shadow:0 12px 36px #39206926;
+}
+#language-options label{
+  display:flex;gap:12px;align-items:center;min-height:44px;
+  padding:4px 12px;border-radius:10px;font-size:15px;cursor:pointer;
+}
+#language-options label:hover{background:#f6f3ff}
+#language-options input{appearance:auto;accent-color:var(--button);width:18px;height:18px;flex:none;padding:0;cursor:pointer}
+#language-options input:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
+#language-options button{width:100%;margin-top:6px}
+.empty-search{
+  text-align:center;border-radius:22px;padding:36px 20px;
+  background:white;border:1px solid var(--line);box-shadow:0 12px 32px #60417e0e;
+}
+.empty-search svg{color:var(--tone)}
+.empty-search h3{font-size:22px;margin:10px 0 6px;letter-spacing:-.6px}
+.study .empty-search p{max-width:44ch;margin:auto;font-size:16px;color:var(--low)}
+.empty-search button{margin-top:20px}
+@container(max-width:560px){
+  .study .language-trigger{font-size:12px;padding:0 8px;gap:3px}
+  .study .library .search{padding-right:4px}
+}
+@container(max-width:400px){
+  .study .library .search>svg{display:none}
+  .study .library .search input::placeholder{font-size:11px}
+}
