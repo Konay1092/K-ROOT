@@ -31,8 +31,6 @@
  & .entry{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;align-items:center;gap:6px;text-align:left;min-height:49px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
  & .entry:hover{background:var(--wash);text-decoration:none}
  & .entry:last-child,& .entry:nth-last-child(2){border-bottom:0}
- & .entry strong{font-size:var(--size);letter-spacing:-.4px}
- & .entry small{color:var(--low);font-size:14px}
  & .entry i{font:20px system-ui;color:var(--low)}
  & .switch{gap:4px;background:var(--wash);border-radius:30px;padding:4px}
  & .switch button{min-height:34px;padding:5px 14px;border-radius:24px;font-weight:600;font-size:13px}
@@ -56,7 +54,6 @@
  .study main{padding:14px 4%}
  .study .wheel button{font-size:12px}
  .study .entry{font-size:13px}
- .study .entry small{font-size:12px}
  .study .hero p{margin:6px 0 12px;font-size:14px}
  .study .definition{grid-template-columns:1fr}
  .study .sky{top:28%}
@@ -76,7 +73,7 @@ body{margin:0;background:#faf9ff}
 .study .search:focus-within{outline:2px solid var(--tone)}
 .study input{min-width:0;flex:1;font:inherit;font-size:16px;border:0;outline:0;padding:16px 0;color:var(--ink)}
 .study .entry{padding-block:10px;min-width:0}
-.study .entry [lang=my]{line-height:2}
+.study .entry [lang]{line-height:2}
 .study .pager{margin-top:16px}
 .study .pager button{color:var(--tone);font-weight:600}
 .study button:disabled{cursor:default;opacity:.45}

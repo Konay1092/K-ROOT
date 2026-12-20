@@ -69,10 +69,17 @@ export default function DailyWords(){
 }
 
 export const Dictionary=React.memo(function Dictionary({items,seen,offset=0,single=false}){
-  return <div className={'daily-list'+(single?' single':'')}>{items.map((word,i)=>
+  const headings=<div className="language-headings">
+    <span>Korean</span><span>Burmese</span><span>English</span>
+  </div>;
+  return <div className={'daily-list'+(single?' single':'')}>
+    {headings}
+    <div className="language-headings-copy" aria-hidden="true">{headings}</div>
+    {items.map((word,i)=>
         <a className="entry" href={'/vocab/'+word._id} key={word._id}>
           <span className={'number '+(seen?.has(word._id)?'opened':'')}>{seen?.has(word._id)?'✓':String(offset+i+1).padStart(2,'0')}</span>
-          <strong lang="ko">{word.korean}</strong><span lang="my">{word.burmese}</span>
-          <small>{word.english}</small><i aria-hidden="true">›</i>
+          <span lang="ko">{word.korean}</span>
+          <span lang="my">{word.burmese}</span>
+          <span lang="en">{word.english}</span><i aria-hidden="true">›</i>
         </a>)}</div>;
 });
