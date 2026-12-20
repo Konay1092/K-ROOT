@@ -10,11 +10,11 @@ export async function api(path,signal) {
   return text ? JSON.parse(text) : null;
 }
 
-async function topics(signal) {
+async function allPages(path,signal) {
   const items = [];
   let page = 1, pages;
   do {
-    const result = await api('/spin-titles?limit=100&page='+page,signal);
+    const result = await api(path+'?limit=100&page='+page,signal);
     items.push(...result.items);
     pages = result.totalPages;
   } while (++page <= pages);
@@ -28,10 +28,20 @@ export function useApi(path) {
     const control = new AbortController();
     const {signal} = control;
     set({path,loading:true});
-    const request = path === '/spin-titles' ? topics(signal) : api(path,signal);
+    const request = ['/spin-titles','/courses'].includes(path) ? allPages(path,signal) : api(path,signal);
     request.then(data=>{ if (!signal.aborted) set({path,data}); })
       .catch(()=>{ if (!signal.aborted) set({path,error:true,retry:()=>retry(x=>x+1)}); });
     return ()=>control.abort();
   },[path,attempt]);
   return result.path === path ? result : {loading:true};
+}
+
+export async function submitInquiry(values){
+  const response=await fetch(base+'/inquiries',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(values)
+  });
+  const result=await response.json();
+  if(!response.ok || !result.received){
+    throw new Error([result.message].flat().join(' ') || 'Could not send your inquiry.');
+  }
 }

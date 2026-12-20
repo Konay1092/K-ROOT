@@ -12,6 +12,7 @@ import './study.css';
 import './shell.css';
 import {DictionarySkeleton,CardSkeleton,WordSkeleton,PassageSkeleton} from './Skeleton';
 import './skeleton.css';
+import Academy,{SchoolHome,SocialLinks,schoolPages} from './Academy';
 
 function State({result,children}) {
   if(result.loading)return children;
@@ -156,12 +157,16 @@ redirectLegacyLink();
 const destinations=[
   {key:'home',label:'Home',href:'/',icon:<path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>},
   {key:'vocab',label:'Vocabulary',href:'/vocab',icon:<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>},
-  {key:'spin',label:'Spin wheel',href:'/spin',icon:<><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2.5v7m0 5v7M3.8 7l6.1 3.7m4.2 2.6 6.1 3.7M3.8 17l6.1-3.7m4.2-2.6L20.2 7"/></>}
+  {key:'spin',label:'Spin wheel',href:'/spin',icon:<><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2.5v7m0 5v7M3.8 7l6.1 3.7m4.2 2.6 6.1 3.7M3.8 17l6.1-3.7m4.2-2.6L20.2 7"/></>},
+  {key:'about',label:'About us',href:'/about',icon:<path d="M2 9l10-6 10 6M4 9v12h16V9M9 21v-7h6v7M12 8v2"/>}
 ];
 
-function BottomBar({current}){
+function BottomBar({current,school}){
   return <footer className="bottom-bar">
-    <span className="signature"><img src="/brand.svg?v=sprout" width="30" height="30" alt=""/> K-ROOT</span>
+    <div className="footer-brand">
+      <span className="signature"><img src="/brand.svg?v=sprout" width="30" height="30" alt=""/> K-ROOT</span>
+      <SocialLinks school={school} iconsOnly/>
+    </div>
     <div role="navigation" aria-label="Bottom navigation" className="destinations">
       {destinations.map(({key,label,href,icon})=>
         <a key={key} href={href} aria-current={current===key?'page':undefined}>
@@ -200,6 +205,7 @@ function FlowerFall({edges=false}){
 
 function App(){
   const [paused,setPaused]=useState(false);
+  const school=useApi('/school');
   const [route,navigate]=useState(location.pathname);
   useEffect(()=>{
     function change(){
@@ -223,7 +229,7 @@ function App(){
     window.scrollTo(0,0);
   }
   const [page,id,paragraphId]=route.slice(1).split('/');
-  const current=page==='paragraph'?'spin':page||'home';
+  const current=schoolPages.includes(page)?'about':page==='paragraph'?'spin':page||'home';
   return <div className="study" data-paused={paused} onClick={follow}>
     <FlowerFall/>
     <FlowerFall edges/>
@@ -243,9 +249,10 @@ function App(){
     <main key={route}>
       {page==='vocab'?(id?<Word id={id} paused={paused}/>:<Vocabulary paused={paused}/>):page==='spin'?<Wheel paused={paused}/>:
         page==='paragraph'?<Paragraph topic={id} id={paragraphId} paused={paused}/>:
-        <div className="layout"><Wheel home paused={paused}/><DailyWords/></div>}
+        schoolPages.includes(page)?<Academy school={school} page={page} id={id}/>:
+        <div className="layout"><Wheel home paused={paused}/><SchoolHome school={school}/><DailyWords/></div>}
     </main>
-    <BottomBar current={current}/>
+    <BottomBar current={current} school={school.data}/>
   </div>;
 }
 

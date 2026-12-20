@@ -1,0 +1,56 @@
+.study .academy {
+  border-radius:var(--radius);background:white;overflow:hidden;overflow-wrap:anywhere;
+  box-shadow:0 16px 48px #45338b10;font-size:15px;
+}
+.school-home {margin-top:28px}
+.study .academy :is(h1,h2,h3,p){margin:0 0 12px}
+.study .academy h2{font-size:clamp(24px,3cqw,34px);letter-spacing:-.04em}
+.study .academy h3{font-size:18px;margin-bottom:5px}
+.study .academy p{line-height:1.85;white-space:pre-line;color:var(--low);margin-bottom:20px}
+.study .academy [lang=my]{letter-spacing:0;line-height:1.95}
+.academy-pad{padding:clamp(22px,4cqw,46px)}
+.academy-links,.academy-actions,.teacher-link,.course-row{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+.academy-links{justify-content:center;padding:14px;gap:6px}
+.academy-links a{padding:11px 18px;border-radius:14px;font-weight:650}
+.academy-links a:is([aria-current],:hover){background:var(--wash);color:var(--tone)}
+.academy-hero,.academy-split,.teacher-intro,.academy-steps{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:linear-gradient(125deg,#ede9ff,#fff0f6)}
+.academy-hero .campus{width:100%;height:100%;min-height:260px;max-height:520px;object-fit:cover}
+.academy-hero h1{max-width:15ch}
+.study .teacher-link{gap:10px;color:var(--tone);font-weight:650;margin-bottom:20px}
+.teacher-link img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:white}
+.academy-steps{grid-template-columns:repeat(3,1fr);gap:30px;background:white;align-items:start;margin-top:24px}
+.academy-steps b{display:inline-block;color:var(--tone);border-top:3px solid #f87ba2;padding:10px 0}
+.academy-steps a:hover h3,.course-row:hover h3{color:var(--tone)}
+.teacher-intro{grid-template-columns:32% 1fr;gap:5%;background:#faf8ff}
+.portrait{display:grid;place-items:center;border-radius:18px;overflow:hidden;background:url(/seoul-evening.svg) center/cover;aspect-ratio:1}
+.portrait img{width:100%;height:100%;object-fit:cover;min-height:0}
+.portrait .sprout{width:38%;height:auto;border-radius:50%;background:white;padding:6%}
+.course-row{padding:19px 0;line-height:1.8;border-bottom:1px solid var(--line);margin-bottom:15px}
+.course-row div{flex:1 1 220px;white-space:pre-wrap}
+.course-row span:first-of-type{color:var(--low)}
+.study .course-row .link{color:var(--tone)}
+.academy-split{grid-template-columns:4fr 5fr;align-items:start;gap:5%}
+.academy-pad>.academy-split{padding:4%;margin-top:20px;border-radius:18px}
+.academy-box{background:white;border-radius:18px;padding:clamp(16px,3cqw,32px);box-shadow:0 10px 36px #432c8c0e}
+.academy-box label{display:grid;gap:7px;font-weight:620;margin-bottom:16px}
+.academy-box :is(input,textarea,select){font:400 16px/1.6 system-ui;width:100%;padding:10px;border:1px solid #dbd6e7;border-radius:10px;background:white;color:var(--ink)}
+.study .academy [role=alert]{color:#a82647}
+.academy *{min-width:0}
+@media(min-width:851px) and (max-width:1050px){.study .destinations a{padding-inline:7px}.study .destinations{gap:2px}}
+@media(max-width:700px){
+  .academy-hero,.academy-steps,.teacher-intro,.academy-split{grid-template-columns:1fr;gap:18px}
+  .academy-hero{gap:0}
+  .academy-hero .campus{height:210px;min-height:0}
+  .portrait{width:min(100%,300px);justify-self:center}
+  .academy-links{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:13px}
+  .academy-links a{padding:12px 2px}
+  .course-row{gap:10px;justify-content:space-between}
+  .course-row div{flex-basis:100%}
+}
+@media(max-width:380px){.study .destinations a{font-size:11px}}
+
+.school-social{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.school-social a{display:inline-flex;gap:6px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:24px;background:white;font-size:14px;font-weight:650}
+.school-social a:is(:hover,:focus-visible){border-color:var(--tone);color:var(--tone)}
+.school-social a[href*="facebook.com"] svg,.school-social a[href*="fb.com"] svg{color:#1765db}
+.school-social a[href*="t.me"] svg,.school-social a[href*="telegram.me"] svg{color:#0078af}

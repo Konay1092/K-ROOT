@@ -205,3 +205,22 @@ html::-webkit-scrollbar {display:none}
   .destinations a[aria-current]{background:white;color:var(--button)}
   .study .bottom-bar a:hover{color:var(--button)}
 }
+
+.study .bottom-bar:has(.school-social){height:auto;padding-block:14px 18px}
+.footer-brand .school-social{gap:6px;margin:8px 0 0}
+.footer-brand .school-social a{
+  width:44px;height:44px;padding:0;justify-content:center;
+  background:#fff9fcf2;border:1px solid #e7dcf5;
+  box-shadow:0 3px 10px #51349210;
+}
+.footer-brand .school-social svg{width:20px;height:20px}
+.footer-brand .school-social a:focus-visible{outline:3px solid var(--tone);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+  .footer-brand .school-social a{transition:transform .18s ease,box-shadow .18s ease}
+  @media(hover:hover){
+    .footer-brand .school-social a:hover{transform:translateY(-3px);box-shadow:0 5px 14px #51349228}
+  }
+}
+@media(max-width:850px){
+  .footer-brand .school-social{justify-content:center;gap:12px;margin:0 0 10px}
+}

@@ -1,6 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/teacher", "destination": "/index.html" },
+    { "source": "/courses/:path*", "destination": "/index.html" },
+    { "source": "/inquiry/:path*", "destination": "/index.html" },
     { "source": "/vocab/:path*", "destination": "/index.html" },
     { "source": "/spin", "destination": "/index.html" },
     { "source": "/paragraph/:topic/:id", "destination": "/index.html" }
