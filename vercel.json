@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/vocab/:path*", "destination": "/index.html" },
+    { "source": "/spin", "destination": "/index.html" },
+    { "source": "/paragraph/:topic/:id", "destination": "/index.html" }
+  ]
+}
