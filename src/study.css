@@ -89,7 +89,10 @@
 .face:focus-visible .flip-action{outline:3px solid var(--tone);outline-offset:3px}
 .answer{transform:rotateY(180deg);padding:30px 0;background:linear-gradient(145deg,#ffe6ce,#f5ecff 52%,#e0d7ff)}
 .answer .eyebrow{margin:0}
-.answer strong[lang=my]{font-size:clamp(23px,3.5cqw,30px);line-height:2}
+.turn strong{overflow-wrap:anywhere}
+.front strong[lang=my]{font-size:clamp(23px,3.5cqw,30px);line-height:1.85}
+.front strong[lang=en]{font-size:clamp(18px,3cqw,24px);font-weight:600;color:var(--low);margin-top:-10px}
+.answer strong[lang=ko]{font-size:clamp(46px,9cqw,72px);font-weight:900;word-break:keep-all}
 @container(max-width:740px){
   .study .vista{background-size:85% 100%}
   .study .library .search{width:100%}

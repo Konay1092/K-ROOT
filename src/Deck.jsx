@@ -13,13 +13,14 @@ function Card({word,back}){
     <span className="turn">
       <span className="side front" aria-hidden={back}>
         <Photo word={word}/>
-        <strong lang="ko">{word.korean}</strong>
-        <span className="flip-action">Show English / Burmese</span>
+        <strong lang="my">{word.burmese}</strong>
+        <strong lang="en">{word.english}</strong>
+        <span className="flip-action">Show Korean</span>
       </span>
       <span className="side answer" aria-hidden={!back}>
-        <span className="eyebrow">English</span><strong>{word.english}</strong>
-        <span className="eyebrow">Burmese</span><strong lang="my">{word.burmese}</strong>
-        <span className="flip-action">Show Korean</span>
+        <span className="eyebrow">Korean</span>
+        <strong lang="ko">{word.korean}</strong>
+        <span className="flip-action">Show Burmese / English</span>
       </span>
     </span>
   );
