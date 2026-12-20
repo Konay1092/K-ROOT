@@ -1,3 +1,4 @@
+import Mascot from './Mascot';
 import React,{useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {useApi} from './api';
@@ -33,7 +34,7 @@ function Modes({flash,setFlash}) {
 
 const pageSize=20;
 
-function Vocabulary() {
+function Vocabulary({paused}) {
   const [flash,setFlash]=useState(false);
   const [input,type]=useState('');
   const [{query,page,languages},setFilter]=useState({query:'',page:1,languages:''});
@@ -47,6 +48,7 @@ function Vocabulary() {
     <header className="vista">
       <div className="eyebrow">✦ Korean dictionary</div>
       <h1>Vocabulary</h1>
+      <Mascot paused={paused}/>
     <div className="search">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
@@ -88,17 +90,20 @@ function SelectedWordDeck({id}){
   return <VocabularyDeck data={data} page={data.page} pageSize={pageSize} query="" offset={offset}/>;
 }
 
-function Word({id}) {
+function Word({id,paused}) {
   const result=useApi('/vocabulary/'+id);
   const [flash,setFlash]=useState(false);
   const word=result.data;
   useEffect(()=>{if(word?._id)markRead(word._id)},[word]);
   return <article className="word-page">
-    <div className="row"><a className="link" href="/vocab">← Vocabulary</a><Modes {...{flash,setFlash}}/></div>
+    <div className="row"><a className="link" href="/vocab">← Vocabulary</a>{flash&&<Mascot paused={paused}/>}<Modes {...{flash,setFlash}}/></div>
     {!word?<State result={result}>{flash?<div className="deck"><CardSkeleton/></div>:<WordSkeleton/>}</State>:flash?<SelectedWordDeck id={word._id}/>:<div className="word-sheet">
       <div className="portrait"><Photo word={word}/></div>
       <div className="word-copy">
-      <div className="eyebrow">Korean</div><h1 lang="ko">{word.korean}</h1>
+      <div className="word-heading">
+        <div><div className="eyebrow">Korean</div><h1 lang="ko">{word.korean}</h1></div>
+        <Mascot paused={paused}/>
+      </div>
       <div className="definition">
         <div><small>English</small>{word.english}</div>
         <div><small>Burmese</small><span lang="my">{word.burmese}</span></div>
@@ -109,7 +114,7 @@ function Word({id}) {
   </article>;
 }
 
-function Paragraph({topic,id}) {
+function Paragraph({topic,id,paused}) {
   const result=useApi('/spin-titles/'+topic+'/paragraphs/'+id);
   const title=useApi('/spin-titles/'+topic);
   const [flash,setFlash]=useState(false);
@@ -129,6 +134,7 @@ function Paragraph({topic,id}) {
         <header className="vista">
           <div className="eyebrow">✦ {title.data?.name||'Reading'}</div>
           <h1>{paragraph.title}</h1>
+          <Mascot paused={paused}/>
         </header>
         <p lang="ko" style={{'--adjust':size*3+'px'}}>{paragraph.description}</p>
       </div>
@@ -235,9 +241,9 @@ function App(){
       </button>
     </nav>
     <main key={route}>
-      {page==='vocab'?(id?<Word id={id}/>:<Vocabulary/>):page==='spin'?<Wheel/>:
-        page==='paragraph'?<Paragraph topic={id} id={paragraphId}/>:
-        <div className="layout"><Wheel home/><DailyWords/></div>}
+      {page==='vocab'?(id?<Word id={id} paused={paused}/>:<Vocabulary paused={paused}/>):page==='spin'?<Wheel paused={paused}/>:
+        page==='paragraph'?<Paragraph topic={id} id={paragraphId} paused={paused}/>:
+        <div className="layout"><Wheel home paused={paused}/><DailyWords/></div>}
     </main>
     <BottomBar current={current}/>
   </div>;

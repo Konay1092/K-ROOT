@@ -1,3 +1,4 @@
+import Mascot from './Mascot';
 import {WheelSkeleton} from './Skeleton';
 import React,{useState,useEffect,useRef} from 'react';
 import {api,useApi} from './api';
@@ -30,7 +31,7 @@ function Dial({items,angle,spin,busy}) {
   </div>;
 }
 
-export default function Wheel({home=false}) {
+export default function Wheel({home=false,paused=false}) {
   const {data:items,loading,error,retry}=useApi('/spin-titles');
   const [angle,rotate]=useState(0);
   const [start,setStart]=useState(0);
@@ -80,7 +81,7 @@ export default function Wheel({home=false}) {
       <div aria-live="polite">
         <h1>{result?.topic.name || <>Spin a <em>story</em></>}</h1>
         <p>{error?'Could not load topics.':!loading&&!items?.length?'No topics available yet.':
-          result?.failed?'Could not load a paragraph.':paragraph?paragraph.title+' · '+paragraph.vocab.length+' words':
+          result?.failed?'Could not load a paragraph.':paragraph?paragraph.title+' · '+paragraph.vocab.length+(paragraph.vocab.length===1?' word':' words'):
           result?'No paragraphs for this topic yet.':home?'Spin the wheel to read a Korean story and learn the words in it.':'Spin to discover a Korean paragraph and practice its vocabulary.'}</p>
       </div>
       <div className="buttons">
@@ -89,6 +90,7 @@ export default function Wheel({home=false}) {
           <button className={paragraph?'secondary':'cta'} onClick={spin} disabled={busy||!items?.length}><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none"><path d="M21 10a9 9 0 1 0-2 8M21 4v6h-6"/></svg>{result?'Retry':busy?'Spinning…':'Spin the wheel'}</button>}
       </div>
     </div>
+    <Mascot paused={paused} className="wheel-mascot"/>
     {loading?<WheelSkeleton/>:visible?.length>0&&<Dial items={visible} angle={angle} busy={busy} spin={spin}/>}
   </section>;
   return home?stage:<div className="layout game">{stage}</div>;

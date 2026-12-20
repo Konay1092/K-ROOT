@@ -99,7 +99,7 @@
   .layout .hero .sky{opacity:1}
   .layout .buttons .cta{padding:12px 18px}
 }
-@container(max-width:700px){
+@container(max-width:740px){
   .layout .hero{flex-direction:column;text-align:center;gap:52px;padding:30px 15px 42px;background:linear-gradient(#eeeaff,#ffd2df)}
   .layout .hero .sky{top:auto;bottom:0;width:160%;height:58%;right:0;left:auto;mask-image:linear-gradient(transparent,#000 30%)}
   .layout .hero .intro{max-width:100%}
@@ -123,4 +123,25 @@
 }
 @media(prefers-reduced-motion:reduce){
   .layout .buttons .cta,.layout .wheel button:hover{transform:none;transition:none}
+}
+
+.wheel-mascot{
+  position:absolute;
+  z-index:1;
+  pointer-events:none;
+  user-select:none;
+  bottom:-1%;
+  left:51%;
+  transform:translateX(-50%);
+  width:24%;
+  filter:drop-shadow(0 5px 6px #46205424);
+}
+.wheel-mascot img{display:block;width:100%;height:auto}
+@container(max-width:880px){
+  .wheel-mascot{width:21%;left:51%}
+}
+@container(max-width:740px){
+  .wheel-mascot{left:-3%;transform:none;width:min(46%,220px);bottom:-1%}
+  .layout .hero .wheel{margin-left:19%}
+  .study .layout .hero{padding-bottom:min(19cqw,92px)}
 }

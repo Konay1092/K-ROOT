@@ -55,8 +55,13 @@
 .text-size{display:flex;gap:6px}
 .study .text-size button{padding:0;width:44px;color:var(--tone);font-weight:650}
 .study .game .play{scroll-margin-top:12px;min-height:clamp(420px,44cqw,540px);padding-block:56px}
-.study .game .wheel{width:min(34cqw,398px);filter:none}
+.study .game .wheel{width:min(30cqw,370px)}
+.study .game .wheel-mascot{width:26%}
+@container(max-width:880px){
+  .study .game .wheel-mascot{width:22%}
+}
 .study .game .intro{max-width:43%}
+.study .game .intro[data-result]{max-width:39%}
 .study .game .intro[data-result]{background:#fffcffed;padding:24px;border-radius:22px}
 .study .game .intro[data-result] h1{font-size:clamp(26px,3.5cqw,44px)}
 .study .deck{max-width:470px;margin:30px auto}
@@ -92,7 +97,9 @@
   .portrait{height:clamp(190px,52cqw,300px)}
   .study .game .play{flex-direction:column;text-align:center;gap:48px;padding:26px 16px 44px}
   .study .game .play .intro{max-width:100%}
-  .study .game .play .wheel{width:min(65cqw,300px)}
+  .study .game .play .wheel{width:min(61cqw,300px)}
+  .study .game .play .wheel-mascot{width:min(46%,220px)}
+  .study .game .play{padding-bottom:min(19cqw,92px)}
   .study .game .play .buttons{justify-content:center}
   .study .game .play .sky{top:auto;bottom:0;width:176%;height:58%;right:0;left:auto;opacity:1;mask-image:linear-gradient(transparent,#000 30%)}
 }
@@ -225,4 +232,28 @@
 @container(max-width:400px){
   .study .library .search>svg{display:none}
   .study .library .search input::placeholder{font-size:11px}
+}
+
+.study-mascot{display:block;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 5px #47247724)}
+.study-mascot img{display:block;width:100%;height:auto}
+.study .vista{position:relative}
+.vista .study-mascot{position:absolute;bottom:0;right:4%;width:min(24%,230px)}
+.study .passage .vista:has(.study-mascot){min-height:clamp(136px,17cqw,198px)}
+.passage .vista .study-mascot{width:min(27%,185px)}
+.word-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.word-heading>div{min-width:0;overflow-wrap:anywhere}
+.word-heading .study-mascot{flex:none;width:min(39%,145px);margin-block:-15px;margin-right:-4%}
+.word-page>.row .study-mascot{width:82px;margin-block:-12px}
+@container(max-width:740px){
+  .library .vista .study-mascot{bottom:auto;top:0;right:2%;width:110px}
+  .study .library .vista h1,.study .library .vista .eyebrow{max-width:calc(100% - 88px)}
+  .study .library .vista h1{font-size:clamp(23px,7.3cqw,32px)}
+  .study .library .search{margin-top:30px}
+  .study .passage .vista :is(h1,.eyebrow){max-width:64%;overflow-wrap:anywhere}
+  .passage .vista .study-mascot{right:1%;width:min(37%,136px)}
+  .word-heading .study-mascot{width:min(39%,130px);margin-block:-10px}
+}
+@container(max-width:380px){
+  .study .library .vista .eyebrow{font-size:9px;letter-spacing:.5px}
+  .library .vista .study-mascot{right:0;width:30%;top:8px}
 }
